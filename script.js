@@ -313,6 +313,8 @@ function saveUserData() {
   try {
     const encryptedRecords = CryptoJS.AES.encrypt(JSON.stringify(records), userSessionKey).toString();
     const encryptedChart = CryptoJS.AES.encrypt(JSON.stringify(userData), userSessionKey).toString();
+
+    localStorage.setItem(`${currentUser}_records`, JSON.stringify(records));
     
     // [무결성 검증] 데이터 위변조 방지를 위해 암호문의 HMAC-SHA256 Hash를 생성하여 함께 저장
     const recordsHash = CryptoJS.HmacSHA256(encryptedRecords, userSessionKey).toString();
