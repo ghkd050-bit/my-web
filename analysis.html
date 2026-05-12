@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>분석 - MAS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="logo-wrap">
+        <div class="logo-text"><small>Mental Accounting System</small><strong>MAS</strong></div>
+        <button class="icon-btn ghost" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+      </div>
+      <nav class="menu">
+        <a href="index.html" class="menu-item">
+          <span class="menu-icon"><i class="fa-solid fa-house"></i></span><span>홈</span>
+        </a>
+        <a href="analysis.html" class="menu-item active">
+          <span class="menu-icon"><i class="fa-solid fa-arrow-trend-up"></i></span><span>분석</span>
+        </a>
+        <a href="diary.html" class="menu-item">
+          <span class="menu-icon"><i class="fa-regular fa-book-open"></i></span><span>일기</span>
+        </a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a href="#" class="menu-item bottom-item" id="settingsBtn">
+          <span class="menu-icon"><i class="fa-solid fa-gear"></i></span>
+          <span>설정</span>
+        </a>
+        <a href="#" class="menu-item bottom-item" id="logoutBtn"><span class="menu-icon"><i class="fa-solid fa-arrow-right-from-bracket"></i></span><span>Log out</span></a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" placeholder="분석 데이터 검색" /></div>
+        <div class="topbar-right">
+          <div class="user-box" id="userBox">
+            <div class="avatar">
+              <img id="userAvatarImg" src="" style="display:none; width:100%; height:100%; border-radius:50%; object-fit:cover;">
+              <i class="fa-solid fa-user" id="userDefaultIcon"></i>
+            </div>
+            <span class="username">사용자</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="dashboard" style="grid-template-areas: 'stat' 'bs'; grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 16px; min-height: calc(100vh - 110px); overflow-y: auto;">
+        <div class="card stat-card-row" style="grid-area: stat; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 20px; background: transparent; border: none; box-shadow: none;">
+          <div class="card stat-item-v2">
+            <div class="stat-icon" style="background: var(--purple-soft); color: var(--purple);"><i class="fa-solid fa-gem"></i></div>
+            <div class="stat-info">
+              <p class="muted">총 획득 포인트</p>
+              <h2 id="stat-total-point">0 원</h2>
+            </div>
+          </div>
+          <div class="card stat-item-v2">
+            <div class="stat-icon" style="background: rgba(243, 156, 18, 0.1); color: var(--purple-strong);"><i class="fa-solid fa-calendar-check"></i></div>
+            <div class="stat-info">
+              <p class="muted">누적 활동 건수</p>
+              <h2 id="stat-activity-count">0건</h2>
+            </div>
+          </div>
+          <div class="card stat-item-v2">
+            <div class="stat-icon" style="background: rgba(32, 201, 151, 0.1); color: #20c997;"><i class="fa-solid fa-shield-heart"></i></div>
+            <div class="stat-info">
+              <p class="muted" style="display: flex; align-items: center; gap: 6px;">
+                재무 건전성
+                <span class="tooltip-wrapper">
+                  <i class="fa-solid fa-circle-info" style="font-size: 0.85rem; cursor: help;"></i>
+                  <span class="tooltip-content" style="width: 260px; font-weight: 400; line-height: 1.6; text-transform: none;">
+                    <strong>재무 건전성 지수란?</strong><br>
+                    공식: (순성장 가치 / 총 자산) × 100<br><br>
+                    획득한 전체 자산 대비 스트레스 부채의 비중을 분석합니다. 100%에 가까울수록 번아웃 없이 '건강한 성장'을 유지하고 있음을 의미합니다.
+                  </span>
+                </span>
+              </p>
+              <h2 id="stat-health-score">0%</h2>
+            </div>
+          </div>
+        </div>
+
+        <!-- 재무상태표 섹션 (분석 페이지 이동) -->
+        <div class="card balance-sheet-card" style="grid-area: bs; padding: 24px; display: flex; flex-direction: column; width: 100%;">
+          <h3 style="margin-top:0; margin-bottom: 24px; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--purple-strong);">
+            <i class="fa-solid fa-file-invoice-dollar"></i> 재무상태표 (Statement of Financial Position)
+          </h3>
+          
+          <div class="balance-content" style="display: flex; flex-direction: column; gap: 24px; width: 100%; flex: 1; justify-content: center; margin: 0;">
+            <!-- 1단: 자산 옆에 부채 -->
+            <div style="display: flex; justify-content: space-between; align-items: stretch; gap: 0;">
+              <!-- 자산 (Assets) -->
+              <div style="flex: 1; padding-right: 30px;">
+                <div class="section-title" style="font-size: 0.8rem; margin-bottom: 15px; font-weight: 800; color: var(--purple-strong);">자산 (Assets)</div>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                  <div class="balance-row"><span>학점 자산</span><span id="bs-academic">0</span></div>
+                  <div class="balance-row"><span>자격증 자산</span><span id="bs-cert">0 원</span></div>
+                  <div class="balance-row"><span>활동/기타 자산</span><span id="bs-activity">0 원</span></div>
+                  <div class="balance-row sub-total" style="border-top: 2px solid var(--purple); margin-top: 8px; padding-top: 12px;">
+                    <span style="font-weight: 800;">자산 총계</span>
+                    <span id="bs-total-assets" style="font-weight: 800; color: var(--purple-strong);">0 원</span>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- 중앙 구분선 -->
+              <div style="width: 2px; background: var(--purple-soft); margin: 10px 0;"></div>
+
+              <!-- 부채 (Liabilities) -->
+              <div style="flex: 1; padding-left: 30px;">
+                <div class="section-title" style="font-size: 0.8rem; margin-bottom: 15px; font-weight: 800; color: #ff5e5e;">부채 (Liabilities)</div>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                  <div class="balance-row"><span>스트레스 부채</span><span id="bs-stress" class="loss">0 원</span></div>
+                  <div class="balance-row sub-total" style="border-top: 2px solid #ff5e5e; margin-top: auto; padding-top: 12px;">
+                    <span style="font-weight: 800; color: #ff5e5e;">부채 총계</span>
+                    <span id="bs-total-liabilities" class="loss" style="font-weight: 800;">0 원</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2단: 자본 (Equity) - 하단 배치 -->
+            <div class="balance-row major" style="margin: 0; display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-radius: 16px; background: var(--purple-soft); border: 1px solid var(--line);">
+              <span style="font-size: 0.9rem; color: var(--purple-strong); font-weight: 800;">자본 (순성장 가치)</span>
+              <span id="bs-equity" style="font-size: 1.5rem; font-weight: 900; color: #0056b3;">0 원</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+  <script src="common.js"></script>
+  <script>
+    // 세션 만료 시간 설정 (30분)
+    const SESSION_DURATION = 30 * 60 * 1000;
+
+    function checkSession() {
+      const activeUser = localStorage.getItem('activeUser');
+      const loginTime = localStorage.getItem('loginTime');
+
+      if (activeUser && loginTime) {
+        if (Date.now() - parseInt(loginTime) > SESSION_DURATION) {
+          alert("세션이 만료되었습니다. 다시 로그인해주세요.");
+          performLogout();
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function performLogout() {
+      localStorage.removeItem('activeUser');
+      localStorage.removeItem('loginTime');
+      sessionStorage.removeItem('mas_session_key');
+      window.location.href = 'index.html';
+    }
+
+    window.addEventListener('load', () => {
+      const activeUser = localStorage.getItem('activeUser');
+      if (!activeUser) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      if (!checkSession()) return;
+
+      // 사용자 UI 업데이트 (이름 및 아바타)
+      const userData = JSON.parse(localStorage.getItem(`user_${activeUser}`) || '{}');
+      document.querySelectorAll('.username').forEach(el => el.textContent = userData.username || '사용자');
+
+      const savedAvatar = localStorage.getItem(`${activeUser}_avatar`);
+      if (savedAvatar) {
+        const avatarImg = document.getElementById('userAvatarImg');
+        const defaultIcon = document.getElementById('userDefaultIcon');
+        if (avatarImg && defaultIcon) {
+          avatarImg.src = savedAvatar;
+          avatarImg.style.display = 'block';
+          defaultIcon.style.display = 'none';
+        }
+      }
+
+      // 데이터 분석 및 반영
+      updateAnalysisData(activeUser);
+    });
+
+    function updateAnalysisData(userId) {
+      const records = JSON.parse(localStorage.getItem(`${userId}_records`) || '[]');
+      
+      let academic = 0, cert = 0, activity = 0, stress = 0;
+
+      records.forEach(rec => {
+        const p = parseInt(rec.point) || 0;
+        // 메인 화면의 entryTypeSelect 값과 매칭
+        if (rec.type === '학점') academic += p;
+        else if (rec.type === '자격증') cert += p;
+        else if (rec.type === '대외활동') activity += p;
+        else if (rec.type === '스트레스') stress += Math.abs(p);
+      });
+
+      const totalAssets = academic + cert + activity;
+      const totalLiabilities = stress;
+      const equity = totalAssets - totalLiabilities;
+      
+      // 재무 건전성 지수: (순성장 가치 / 총 자산) * 100
+      const healthScore = totalAssets > 0 ? Math.max(0, Math.round((equity / totalAssets) * 100)) : 0;
+
+      // 상단 스탯 카드 반영
+      document.getElementById('stat-total-point').textContent = equity.toLocaleString() + ' 원';
+      document.getElementById('stat-activity-count').textContent = records.length + '건';
+      document.getElementById('stat-health-score').textContent = healthScore + '%';
+
+      // 재무상태표 상세 내역 반영
+      document.getElementById('bs-academic').textContent = academic.toLocaleString() + ' 원';
+      document.getElementById('bs-cert').textContent = cert.toLocaleString() + ' 원';
+      document.getElementById('bs-activity').textContent = activity.toLocaleString() + ' 원';
+      document.getElementById('bs-total-assets').textContent = totalAssets.toLocaleString() + ' 원';
+      
+      document.getElementById('bs-stress').textContent = stress.toLocaleString() + ' 원';
+      document.getElementById('bs-total-liabilities').textContent = totalLiabilities.toLocaleString() + ' 원';
+      
+      document.getElementById('bs-equity').textContent = equity.toLocaleString() + ' 원';
+    }
+
+    // 로그아웃 버튼 이벤트 바인딩
+    document.getElementById('logoutBtn')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      performLogout();
+    });
+  </script>
+</body>
+</html>

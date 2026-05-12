@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- 사이드바 -->
+    <aside class="sidebar" id="sidebar">
+      <div class="logo-wrap">
+        <div class="logo-text">
+          <small>Mental Accounting System</small>
+          <strong>MAS</strong>
+        </div>
+        <button class="icon-btn ghost" id="sidebarToggle">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+
+      <nav class="menu">
+        <a href="index.html" class="menu-item active">
+          <span class="menu-icon"><i class="fa-solid fa-house"></i></span>
+          <span>홈</span>
+        </a>
+        <a href="analysis.html" class="menu-item">
+          <span class="menu-icon"><i class="fa-solid fa-arrow-trend-up"></i></span>
+          <span>분석</span>
+        </a>
+        <a href="diary.html" class="menu-item">
+          <span class="menu-icon"><i class="fa-regular fa-book-open"></i></span>
+          <span>일기</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="#" class="menu-item bottom-item" id="settingsBtn">
+          <span class="menu-icon"><i class="fa-solid fa-gear"></i></span>
+          <span>설정</span>
+        </a>
+        <a href="#" class="menu-item bottom-item" id="logoutBtn">
+          <span class="menu-icon"><i class="fa-solid fa-arrow-right-from-bracket"></i></span>
+          <span>Log out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- 메인 -->
+    <main class="main">
+      <!-- 상단바 -->
+      <header class="topbar">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="검색" />
+        </div>
+
+        <div class="topbar-right">
+          <div class="user-box" id="userBox">
+            <div class="avatar">
+              <img id="userAvatarImg" src="" style="display:none; width:100%; height:100%; border-radius:50%; object-fit:cover;">
+              <i class="fa-solid fa-user" id="userDefaultIcon"></i>
+            </div>
+            <span class="username">로그인 필요</span>
+          </div>
+          <input type="file" id="avatarInput" style="display:none;" accept="image/*">
+
+          <button class="icon-btn notification-btn">
+            <i class="fa-regular fa-bell"></i>
+            <span class="badge">4</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 대시보드 -->
+      <section class="dashboard">
+        <div class="left-panel">
+          <div class="card point-card">
+            <p class="muted">Total Point</p>
+            <h1><i class="fa-regular fa-gem"></i> <span id="totalPoint">0</span> 원</h1>
+          </div>
+
+          <div class="card add-card">
+            <h3>내역추가</h3>
+
+            <div class="select-wrap">
+              <select id="entryTypeSelect">
+                <option value="학점">학점</option>
+                <option value="자격증">자격증</option>
+                <option value="대외활동">대외활동</option>
+                <option value="스트레스">스트레스</option>
+              </select>
+              <i class="fa-solid fa-angle-down"></i>
+            </div>
+
+            <label class="check-row">
+              <input type="checkbox" id="careerCheck" />
+              <span>내 진로와 연관있음</span>
+            </label>
+
+            <input
+              type="text"
+              id="entryText"
+              class="text-input"
+              placeholder="(내용)"
+            />
+
+            <button id="addEntryBtn" class="primary-btn">입력</button>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <div class="table-top">
+            <div class="table-header-main">
+              <h3 style="margin:0;">장부 기록</h3>
+              <div id="reportHeader" class="report-badge">
+                <i class="fa-solid fa-file-invoice-dollar"></i>
+                <strong id="reportTitle">연간 종합 보고서</strong>
+              </div>
+            </div>
+            <div class="table-actions">
+              <button id="printReportBtn" class="icon-btn action-btn" title="보고서 출력"><i class="fa-solid fa-print"></i></button>
+              <button class="icon-btn action-btn" id="toggleDeleteModeBtn" title="편집"><i class="fa-solid fa-sliders"></i></button>
+              <button class="icon-btn action-btn danger" id="deleteSelectedBtn" style="display: none;" title="삭제"><i class="fa-solid fa-trash-can"></i></button>
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-group">
+              <span class="filter-label">연도</span>
+              <div class="segmented-control" id="yearTabs">
+                <button class="segment active" data-year="all">전체</button>
+                <button class="segment" data-year="2024">2024</button>
+                <button class="segment" data-year="2025">2025</button>
+                <button class="segment" data-year="2026">2026</button>
+              </div>
+            </div>
+            <div class="filter-group">
+              <span class="filter-label">기간</span>
+              <div class="segmented-control" id="quarterTabs">
+                <button class="segment active" data-quarter="all">연간</button>
+                <button class="segment" data-quarter="1">1분기</button>
+                <button class="segment" data-quarter="2">2분기</button>
+                <button class="segment" data-quarter="3">3분기</button>
+                <button class="segment" data-quarter="4">4분기</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-head">
+            <span id="selectAllHeader" style="visibility: hidden; display: flex; justify-content: center;"><input type="checkbox" id="selectAllCheckbox"></span>
+            <span>날짜</span>
+            <span>내용</span>
+            <span>종류</span>
+            <span>점수</span>
+          </div>
+
+          <div id="recordList" class="record-list">
+          </div>
+
+          <div class="financial-summary">
+            <div class="summary-item">
+              <span class="label">수익</span><span id="revenueDisplay" class="val">0 원</span>
+            </div>
+            <div class="summary-item">
+              <span class="label">비용</span><span id="expenseDisplay" class="val loss">0 원</span>
+            </div>
+            <div class="summary-item total">
+              <span class="label">순수익</span><strong id="periodPoint">0 원</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+<!-- 로그인 오버레이 추가 -->
+<div id="loginOverlay" class="modal-overlay" style="display: flex;">
+  <div class="card modal-content" id="authContainer">
+    <div style="background: var(--purple-soft); width: 80px; height: 80px; border-radius: 24px; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;">
+      <i class="fa-solid fa-shield-halved" style="font-size: 2.5rem; color: var(--purple);"></i>
+    </div>
+    <h2 id="authTitle" style="font-size: 2rem; margin-bottom: 8px; color: #0056b3;">MAS Login</h2>
+    <p class="muted" id="authDesc" style="margin-bottom: 32px;">계속하려면 정보를 입력해 주세요</p>
+    <input type="text" id="loginId" class="text-input" placeholder="아이디" style="text-align: left; padding: 0 20px; height: 54px; margin-bottom: 16px;">
+    <div class="password-input-container" style="position: relative; width: 100%; margin-bottom: 24px;">
+      <input type="password" id="loginPassword" class="text-input" placeholder="비밀번호" style="width: 100%; text-align: left; padding: 0 50px 0 20px; height: 54px; margin-bottom: 0;">
+      <i class="fa-solid fa-eye" id="togglePassword" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #888;"></i>
+    </div>
+    <input type="text" id="loginUsername" class="text-input" placeholder="이름" style="text-align: left; padding: 0 20px; height: 54px; display: none; margin-bottom: 24px;">
+    <button id="loginBtn" class="primary-btn" style="height: 56px; font-size: 1.1rem; letter-spacing: 0.5px;">로그인</button>
+    <p id="toggleAuth" class="muted" style="margin-top: 1rem; cursor: pointer; text-decoration: underline;">계정이 없으신가요? 회원가입</p>
+  </div>
+</div>
+
+<!-- 자격증 가치 평가 모달 -->
+<div id="certModal" class="modal-overlay" style="display: none;">
+  <div class="card modal-content" style="max-width: 500px; text-align: left;">
+    <h3 style="margin-bottom: 20px; color: var(--purple-strong); text-align: center; display: flex; align-items: center; justify-content: center; gap: 8px;">
+      자격증 가치 평가
+      <div class="tooltip-wrapper">
+        <i class="fa-solid fa-circle-info" style="font-size: 1rem; cursor: help; color: var(--muted);"></i>
+        <div class="tooltip-content">
+          <strong>자격증 등급별 기준</strong>
+          <table>
+            <thead>
+              <tr><th>등급</th><th>내용연수</th><th>잔존가치</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>일반/중급</td><td>3년</td><td>0원</td></tr>
+              <tr><td>핵심</td><td>10년</td><td>취득원가의 10%</td></tr>
+              <tr><td>전략</td><td>30년</td><td>취득원가의 30%</td></tr>
+            </tbody>
+          </table>
+          <div class="tooltip-desc">
+            <p><strong>• 일반/중급:</strong> 기초 지식 관련, 빠른 소멸</p>
+            <p><strong>• 핵심:</strong> 실무 역량 중심, 갱신 시 가치 유지</p>
+            <p><strong>• 전략:</strong> 법적 면허/평생 자산, 은퇴 시까지 가치 보존</p>
+          </div>
+        </div>
+      </div>
+    </h3>
+    
+    <div style="margin-bottom: 15px;">
+      <p style="margin-bottom: 8px; font-weight: 500;">Q1. 이 자격증을 취득하기 위한 공부량은 다음 중 어느 정도와 비슷하다고 생각하십니까?</p>
+      <select id="q1" class="text-input" style="width: 100%;">
+        <option value="1">운전면허 필기 시험 (매우 낮음, 1점)</option>
+        <option value="2">대학교 전공 시험 기초준비 (낮음, 2점)</option>
+        <option value="3">전공 과목 B~B+의 성적받기 (보통, 3점)</option>
+        <option value="4">7~9급 공무원 시험수준 (높음, 4점)</option>
+        <option value="5">전문직 고시 (매우 높음, 5점)</option>
+      </select>
+    </div>
+
+    <div style="margin-bottom: 15px;">
+      <p style="margin-bottom: 8px; font-weight: 500;">Q2. 이 자격증을 취득하기 위해 포기해야 하는 자유 시간은 어느 정도라고 생각하십니까?</p>
+      <select id="q2" class="text-input" style="width: 100%;">
+        <option value="1">주말 하루면 충분하다. (1점)</option>
+        <option value="2">한 달 정도 다른 사람들과의 약속을 줄여야 한다. (2점)</option>
+        <option value="3">1~2년 이하로 대부분의 시간을 쏟아부어야 한다. (3점)</option>
+        <option value="4">휴학을 고민해봐야 한다. (4점)</option>
+        <option value="5">3년 이상의 시간을 사용해야 한다. (5점)</option>
+      </select>
+    </div>
+
+    <div style="margin-bottom: 25px;">
+      <p style="margin-bottom: 8px; font-weight: 500;">Q3. 이 자격증을 취득했을 때, 내 인생의 공격력은 어떻게 변할 것이라고 생각하십니까?</p>
+      <select id="q3" class="text-input" style="width: 100%;">
+        <option value="1">온전한 자기만족 수준이다. (1점)</option>
+        <option value="2">이력서에 한 줄을 채울 수 있다. (2점)</option>
+        <option value="3">관련 업계 취업 시 확실한 우대를 받는다. (3점)</option>
+        <option value="4">사회에서 알아주는 전문 기술을 갖게 된다. (4점)</option>
+        <option value="5">내가 독자적인 권한을 갖게 된다. (5점)</option>
+      </select>
+    </div>
+
+    <div style="display: flex; gap: 10px;">
+      <button id="certCancelBtn" class="primary-btn" style="flex: 1; background: #444; border: none;">취소</button>
+      <button id="certSubmitBtn" class="primary-btn" style="flex: 2;">평가 완료</button>
+    </div>
+  </div>
+</div>
+
+<!-- 학점 가치 평가 모달 -->
+<div id="gradeModal" class="modal-overlay" style="display: none;">
+  <div class="card modal-content" style="max-width: 400px;">
+    <h3 style="margin-bottom: 20px; color: var(--purple);">학점 자산 평가</h3>
+    <p class="muted">취득하신 성적을 선택해주세요.</p>
+    <div style="margin-bottom: 20px;">
+      <select id="gradeSelect" class="text-input" style="width: 100%;">
+        <option value="25">A+</option>
+        <option value="20">A</option>
+        <option value="15">A-</option>
+        <option value="10">B+</option>
+        <option value="5">B이하</option>
+      </select>
+    </div>
+    <p id="gradeResultPreview" style="text-align: center; font-weight: 700; color: var(--purple); margin-bottom: 20px;">예상 자산 가치: 250,750 원</p>
+    <div style="display: flex; gap: 10px;">
+      <button id="gradeCancelBtn" class="primary-btn" style="flex: 1; background: #444; border: none;">취소</button>
+      <button id="gradeSubmitBtn" class="primary-btn" style="flex: 2;">자산 등록</button>
+    </div>
+  </div>
+</div>
+
+<!-- 대외활동/공모전 가치 평가 모달 -->
+<div id="activityModal" class="modal-overlay" style="display: none;">
+  <div class="card modal-content" style="max-width: 400px; text-align: left;">
+    <h3 style="margin-bottom: 20px; color: var(--purple); text-align: center;">활동 가치 평가</h3>
+    
+    <div style="margin-bottom: 15px;">
+      <p style="margin-bottom: 8px; font-weight: 500;">소요 시간 (시간 단위)</p>
+      <input type="number" id="activityTime" class="text-input" placeholder="예: 40" style="width: 100%;">
+    </div>
+
+    <div style="margin-bottom: 15px;">
+      <label class="check-row">
+        <input type="checkbox" id="hasPrize" />
+        <span>상금을 수혜하셨나요?</span>
+      </label>
+    </div>
+
+    <div id="prizeInputGroup" style="margin-bottom: 25px; display: none;">
+      <p style="margin-bottom: 8px; font-weight: 500;">상금 금액 (원)</p>
+      <input type="text" id="prizeAmount" class="text-input" placeholder="예: 500,000" style="width: 100%;">
+    </div>
+
+    <div style="display: flex; gap: 10px;">
+      <button id="activityCancelBtn" class="primary-btn" style="flex: 1; background: #444; border: none;">취소</button>
+      <button id="activitySubmitBtn" class="primary-btn" style="flex: 2;">등록 완료</button>
+    </div>
+  </div>
+</div>
+
+<!-- 설정 및 데이터 관리 모달 -->
+<div id="settingsModal" class="modal-overlay" style="display: none;">
+  <div class="card modal-content" style="max-width: 420px;">
+    <h3 style="margin-bottom: 20px; color: var(--purple);"><i class="fa-solid fa-gear" style="margin-right: 10px;"></i>데이터 관리</h3>
+    <p class="muted">자신의 활동 기록을 백업하거나 다른 기기에서 가져올 수 있습니다.</p>
+    <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
+      <button id="exportDataBtn" class="primary-btn" style="background: #34495e;"><i class="fa-solid fa-download" style="margin-right: 8px;"></i>데이터 내보내기 (.json)</button>
+      <button id="importDataBtn" class="primary-btn" style="background: #20c997;"><i class="fa-solid fa-upload" style="margin-right: 8px;"></i>데이터 가져오기</button>
+      <input type="file" id="importFile" style="display: none;" accept=".json">
+    </div>
+    <button id="closeSettingsBtn" class="primary-btn" style="background: #8492a6; border: none;">닫기</button>
+  </div>
+</div>
+
+<!-- 스트레스 부채 평가 모달 -->
+<div id="stressModal" class="modal-overlay" style="display: none;">
+  <div class="card modal-content" style="max-width: 400px;">
+    <h3 style="margin-bottom: 20px; color: #ff5e5e;">스트레스 부채 평가</h3>
+    <p class="muted">현재 느끼는 스트레스 수준을 선택해주세요.</p>
+    <div style="margin-bottom: 20px;">
+      <select id="stressSelect" class="text-input" style="width: 100%;">
+        <option value="1">가벼운 피로 (V=1)</option>
+        <option value="5">보통 수준 (V=5)</option>
+        <option value="10">번아웃 (V=10)</option>
+      </select>
+    </div>
+    <p id="stressResultPreview" style="text-align: center; font-weight: 700; color: #ff5e5e; margin-bottom: 20px;">예상 부채 가치: -10,030 원</p>
+    <div style="display: flex; gap: 10px;">
+      <button id="stressCancelBtn" class="primary-btn" style="flex: 1; background: #444; border: none;">취소</button>
+      <button id="stressSubmitBtn" class="primary-btn" style="flex: 2; background: #ff5e5e; border: none;">부채 등록</button>
+    </div>
+  </div>
+</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+  <script src="common.js"></script>
+  <script src="script.js"></script>
